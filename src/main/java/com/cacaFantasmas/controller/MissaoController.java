@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cacaFantasmas.entity.Missao;
 import com.cacaFantasmas.service.MissaoService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping ("/missao")
 public class MissaoController {
@@ -43,13 +45,13 @@ public class MissaoController {
 	}
 	
 	@PostMapping("/")
-	public ResponseEntity<Missao> criarMissao(@RequestBody Missao missao) {
+	public ResponseEntity<Missao> criarMissao(@RequestBody @Valid Missao missao) {
 		Missao criarMissao = missaoService.saveMissao(missao);
 		return ResponseEntity.status(HttpStatus.CREATED).body(criarMissao);
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<Missao> alteraMissao(@PathVariable Long id, @RequestBody Missao missao) {
+	public ResponseEntity<Missao> alteraMissao(@PathVariable Long id, @RequestBody @Valid Missao missao) {
 		Missao alteraMissao = missaoService.alteraMissao(id, missao);
 		if (alteraMissao !=null) {
 			return ResponseEntity.ok(alteraMissao);
@@ -59,10 +61,10 @@ public class MissaoController {
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<String> deleteMissao (@PathVariable Long id) {
+	public ResponseEntity<Missao> deleteMissao (@PathVariable Long id) {
 		boolean deleted = missaoService.deleteMissao(id);
 		if (deleted) {
-			return ResponseEntity.ok().body("Missão apagada com Sucesso");
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 		} else {
 			return ResponseEntity.notFound().build();
 		}

@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cacaFantasmas.entity.Pessoa;
 import com.cacaFantasmas.service.PessoaService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping ("/pessoa")
 public class PessoaController {
@@ -42,13 +44,13 @@ private final PessoaService pessoaService;
 	}
 	
 	@PostMapping("/")
-	public ResponseEntity<Pessoa> criarPessoa(@RequestBody Pessoa pessoa){
+	public ResponseEntity<Pessoa> criarPessoa(@RequestBody @Valid Pessoa pessoa){
 		Pessoa criarPessoa = pessoaService.savePessoa(pessoa);
 		return ResponseEntity.status(HttpStatus.CREATED).body(criarPessoa);
 	}
 	
 	@PutMapping("{id}")
-	public ResponseEntity<Pessoa> alteraPessoa (@PathVariable Long id,
+	public ResponseEntity<Pessoa> alteraPessoa (@PathVariable @Valid Long id,
 			@RequestBody Pessoa pessoa){
 		Pessoa alteraPessoa = pessoaService.alteraPessoa(id, pessoa);
 		if(alteraPessoa !=null) {
@@ -59,10 +61,10 @@ private final PessoaService pessoaService;
 	}
 	
 	@DeleteMapping("{id}")
-	public ResponseEntity<String> deletePessoa (@PathVariable Long id){
+	public ResponseEntity<Pessoa> deletePessoa (@PathVariable Long id){
 		boolean deleted = pessoaService.deletePessoa(id);
 		if(deleted) {
-			return ResponseEntity.ok().body("Pessoa apagada com sucesso");
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 		} else {
 			return ResponseEntity.notFound().build();
 		}

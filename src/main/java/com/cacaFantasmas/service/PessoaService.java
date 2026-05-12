@@ -10,7 +10,7 @@ import com.cacaFantasmas.repository.PessoaRepository;
 
 @Service
 public class PessoaService {
-private final PessoaRepository pessoaRepository;
+	private final PessoaRepository pessoaRepository;
 	
 	public PessoaService(PessoaRepository pessoaRepository) {
 		this.pessoaRepository = pessoaRepository;
@@ -21,7 +21,8 @@ private final PessoaRepository pessoaRepository;
 	}
 	
 	public Pessoa getPessoaById(Long id) {
-		return pessoaRepository.findById(id).orElse(null);
+		Optional<Pessoa> Pessoa = pessoaRepository.findById(id);
+		return Pessoa.orElse(null);
 	}
 	
 	public List<Pessoa> getAllPessoa() {

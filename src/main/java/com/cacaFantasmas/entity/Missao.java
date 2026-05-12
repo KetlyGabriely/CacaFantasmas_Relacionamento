@@ -1,20 +1,38 @@
 package com.cacaFantasmas.entity;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 public class Missao {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	
+	@OneToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "casaAssombrada_id")
+	private CasaAssombrada casaAssombrada;
+	
+	@ManyToMany(fetch = FetchType.LAZY)
+	private List<Cacador> cacadores;
 	
 	@NotNull
 	@NotBlank
@@ -35,56 +53,4 @@ public class Missao {
 	@NotNull
 	private LocalDate dataMissao;
 	
-	public Missao() {
-		
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getNome() {
-		return nome;
-	}
-
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-
-	public String getObjetivo() {
-		return objetivo;
-	}
-
-	public void setObjetivo(String objetivo) {
-		this.objetivo = objetivo;
-	}
-
-	public String getNivelDificuldade() {
-		return nivelDificuldade;
-	}
-
-	public void setNivelDificuldade(String nivelDificuldade) {
-		this.nivelDificuldade = nivelDificuldade;
-	}
-
-	public String getDuracao() {
-		return duracao;
-	}
-
-	public void setDuracao(String duracao) {
-		this.duracao = duracao;
-	}
-
-	public LocalDate getData() {
-		return dataMissao;
-	}
-
-	public void setData(LocalDate dataMissao) {
-		this.dataMissao = dataMissao;
-	}
-
 }

@@ -22,7 +22,8 @@ public class CasaAssombradaService {
 	}
 	
 	public CasaAssombrada getCasaAssombradaById(Long id) {
-		return casaAssombradaRepository.findById(id).orElse(null);
+		Optional<CasaAssombrada> CasaAssombrada = casaAssombradaRepository.findById(id);
+		return CasaAssombrada.orElse(null);
 	}
 
 	public List<CasaAssombrada> getAllCasaAssombrada() {

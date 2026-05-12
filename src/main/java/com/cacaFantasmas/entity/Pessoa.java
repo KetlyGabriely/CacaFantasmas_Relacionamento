@@ -3,20 +3,31 @@ package com.cacaFantasmas.entity;
 import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 public class Pessoa {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	
+	@OneToOne(fetch = FetchType.LAZY)
+	private Cacador cacador;
 	
 	@NotNull(message = "O campo não pode estar vazio.")
 	@NotBlank
@@ -39,57 +50,5 @@ public class Pessoa {
 	@NotNull(message = "O campo não pode estar vazio.")
 	@NotBlank
 	private String raca;
-	
-	public Pessoa() {
-		
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getNomeCompleto() {
-		return nomeCompleto;
-	}
-
-	public void setNomeCompleto(String nomeCompleto) {
-		this.nomeCompleto = nomeCompleto;
-	}
-
-	public String getNomeDaMae() {
-		return nomeDaMae;
-	}
-
-	public void setNomeDaMae(String nomeDaMae) {
-		this.nomeDaMae = nomeDaMae;
-	}
-
-	public LocalDate getDataNasc() {
-		return dataNasc;
-	}
-
-	public void setDataNasc(LocalDate dataNasc) {
-		this.dataNasc = dataNasc;
-	}
-
-	public String getSexo() {
-		return sexo;
-	}
-
-	public void setSexo(String sexo) {
-		this.sexo = sexo;
-	}
-
-	public String getRaca() {
-		return raca;
-	}
-
-	public void setRaca(String raca) {
-		this.raca = raca;
-	}
 	
 }

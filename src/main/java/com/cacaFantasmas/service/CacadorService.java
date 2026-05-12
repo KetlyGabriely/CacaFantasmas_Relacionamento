@@ -22,7 +22,8 @@ public class CacadorService {
 	}
 
 	public Cacador getCacadorById(Long id) {
-		return cacadorRepository.findById(id).orElse(null);
+		Optional<Cacador> Cacador = cacadorRepository.findById(id);
+		return Cacador.orElse(null);
 	}
 
 	public List<Cacador> getAllCacador() {

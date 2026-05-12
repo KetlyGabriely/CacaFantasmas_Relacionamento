@@ -22,7 +22,8 @@ public class MissaoService {
 	}
 	
 	public Missao getMissaoById (Long id) {
-		return missaoRepository.findById(id).orElse(null);
+		Optional<Missao> Missao = missaoRepository.findById(id);
+		return Missao.orElse(null);
 	}
 	
 	public List<Missao> getAllMissao() {

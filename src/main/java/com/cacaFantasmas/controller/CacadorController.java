@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cacaFantasmas.entity.Cacador;
 import com.cacaFantasmas.service.CacadorService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping ("/cacador")
 public class CacadorController {
@@ -43,14 +45,14 @@ public class CacadorController {
 	}
 	
 	@PostMapping("/")
-	public ResponseEntity<Cacador> criarCacador(@RequestBody Cacador cacador) {
+	public ResponseEntity<Cacador> criarCacador(@RequestBody @Valid Cacador cacador) {
 		Cacador criarCacador = cacadorService.saveCacador(cacador);
 		return ResponseEntity.status(HttpStatus.CREATED).body(criarCacador);
 	}
 	
 	@PutMapping("/{id}")
 	public ResponseEntity<Cacador> alteraCacador(@PathVariable Long id,
-			@RequestBody Cacador cacador) {
+			@RequestBody  @Valid Cacador cacador) {
 		Cacador alteraCacador = cacadorService.alteraCacador(id, cacador);
 		if(alteraCacador !=null) {
 			return ResponseEntity.ok(alteraCacador);
@@ -60,10 +62,10 @@ public class CacadorController {
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<String> deleteCacador (@PathVariable Long id) {
+	public ResponseEntity<Cacador> deleteCacador (@PathVariable Long id) {
 		boolean deleted = cacadorService.deleteCacador(id);
 		if(deleted) {
-			return ResponseEntity.ok().body("Usuário apagado com Sucesso!");
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 		}else {
 			return ResponseEntity.notFound().build();
 		}

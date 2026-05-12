@@ -1,18 +1,42 @@
 package com.cacaFantasmas.entity;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 public class Cacador {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	
+	@OneToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "pessoa_id")
+	private Pessoa pessoa;
+	
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(name = "cacador_missao",
+		joinColumns = @JoinColumn(name = "cacador_id"),
+		inverseJoinColumns = @JoinColumn(name = "missao_id"))
+	private List<Missao> missoes;
+			
 	
 	@NotNull
 	@NotBlank
@@ -29,50 +53,4 @@ public class Cacador {
 	@NotNull
     @NotBlank
     private String fraqueza;
-	
-	public Cacador() {
-		
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getHabilidade() {
-		return habilidade;
-	}
-
-	public void setHabilidade(String habilidade) {
-		this.habilidade = habilidade;
-	}
-
-	public String getEquipamento() {
-		return equipamento;
-	}
-
-	public void setEquipamento(String equipamento) {
-		this.equipamento = equipamento;
-	}
-
-	public String getExperiencia() {
-		return experiencia;
-	}
-
-	public void setExperiencia(String experiencia) {
-		this.experiencia = experiencia;
-	}
-
-	public String getFraqueza() {
-		return fraqueza;
-	}
-
-	public void setFraqueza(String fraqueza) {
-		this.fraqueza = fraqueza;
-	}
-	
-
 }

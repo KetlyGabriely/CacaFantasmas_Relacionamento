@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cacaFantasmas.entity.CasaAssombrada;
 import com.cacaFantasmas.service.CasaAssombradaService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/casaAssombrada")
 public class CasaAssombradaController {
@@ -43,13 +45,13 @@ public class CasaAssombradaController {
 	}
 	
 	@PostMapping("/")
-	public ResponseEntity<CasaAssombrada> criarCasaAssombrada(@RequestBody CasaAssombrada casaAssombrada) {
+	public ResponseEntity<CasaAssombrada> criarCasaAssombrada(@RequestBody @Valid CasaAssombrada casaAssombrada) {
 		CasaAssombrada criarCasaAssombrada = casaAssombradaService.saveCasaAssombrada(casaAssombrada);
 		return ResponseEntity.status(HttpStatus.CREATED).body(criarCasaAssombrada);
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<CasaAssombrada> alteraCasaAssombrada(@PathVariable Long id, @RequestBody CasaAssombrada casaAssombrada) {
+	public ResponseEntity<CasaAssombrada> alteraCasaAssombrada(@PathVariable Long id, @RequestBody @Valid CasaAssombrada casaAssombrada) {
 		CasaAssombrada alteraCasaAssombrada = casaAssombradaService.alteraCasaAssombrada(id, casaAssombrada);
 		if (alteraCasaAssombrada !=null) {
 			return ResponseEntity.ok(alteraCasaAssombrada);
@@ -59,10 +61,10 @@ public class CasaAssombradaController {
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<String> deleteCasaAssombrada (@PathVariable Long id) {
+	public ResponseEntity<CasaAssombrada> deleteCasaAssombrada (@PathVariable Long id) {
 		boolean deleted = casaAssombradaService.deleteCasaAssombrada(id);
 		if (deleted) {
-			return ResponseEntity.ok().body("Casa assombrada apagada com Sucesso");
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 		} else {
 			return ResponseEntity.notFound().build();
 		}
